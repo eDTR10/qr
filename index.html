@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DICT Tools</title>
+    <link rel="shortcut icon" href="./DICT-Logo-icon_only.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        /* Header Section */
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .logo-mockup {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #0038a8 50%, #ce1126 50%);
+            border-radius: 8px;
+            position: relative;
+        }
+        .logo-mockup::after {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 0;
+            width: 100%;
+            height: 20%;
+            background: #fcd116;
+        }
+
+        .brand-text h3 {
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .brand-text span {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 400;
+        }
+
+        /* NEW: Main Navigation Switcher */
+        .tool-switcher {
+            display: flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .switcher-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .switcher-btn.active {
+            background: white;
+            color: #0f172a;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        /* Form Styling */
+        .form-group { margin-bottom: 20px; }
+
+        label {
+            display: block;
+            font-size: 14px;
+            color: #334155;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+            color: #1e293b;
+            transition: all 0.2s;
+            background: #fff;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Inner Tabs (Style, Colors, Logo) */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            padding: 5px 0;
+            position: relative;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .tab-btn.active { color: #0f172a; }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -11px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #0f172a;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s; }
+
+        /* Style Options Grid */
+        .style-options { display: flex; gap: 10px; }
+        
+        .style-btn {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            text-align: center;
+            font-size: 12px;
+        }
+        
+        .style-btn.selected {
+            background: #eff6ff;
+            border-color: #3b82f6;
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+
+        /* QR Preview Area */
+        #qrCodeContainer {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+        
+        #qrCodeContainer canvas {
+            max-width: 100%;
+            height: auto !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+        }
+
+        /* Buttons */
+        .action-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #334155;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: 'Poppins', sans-serif;
+            margin-top: 10px;
+        }
+
+        .action-btn:hover { background-color: #1e293b; }
+        .action-btn:disabled { background-color: #94a3b8; cursor: not-allowed; }
+
+        .secondary-btn {
+            background: #ef4444;
+            font-size: 12px;
+            padding: 6px 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* Result Box for Shortener */
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 6px;
+            display: none;
+        }
+        
+        .result-label {
+            font-size: 12px;
+            color: #166534;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .result-link {
+            font-size: 16px;
+            color: #15803d;
+            font-weight: 500;
+            word-break: break-all;
+            text-decoration: none;
+        }
+        
+        .copy-btn {
+            background: none;
+            border: none;
+            color: #15803d;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 5px;
+            text-decoration: underline;
+        }
+
+        /* Tool Sections */
+        .tool-section { display: none; }
+        .tool-section.active { display: block; animation: fadeIn 0.3s; }
+
+        .footer {
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .footer p {
+            font-size: 14px;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+        
+        .footer-logo {
+            font-weight: 800;
+            font-size: 24px;
+            color: #0038a8;
+            letter-spacing: -1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        input[type="file"] { font-size: 13px; }
+        input[type="file"]::file-selector-button {
+            border: 1px solid #cbd5e1;
+            background: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+       
+
+        <div class="tool-switcher">
+            <button class="switcher-btn active" onclick="switchTool('qr')">QR Generator</button>
+            <button class="switcher-btn" onclick="switchTool('shortener')">URL Shortener</button>
+        </div>
+
+        <div id="qr-section" class="tool-section active">
+            <h1>QR Generator</h1>
+
+            <div class="form-group">
+                <label>Website URL or Text</label>
+                <input type="text" id="contentInput" class="input-field" placeholder="https://example.com" value="https://dict.gov.ph">
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('style')">Style</button>
+                <button class="tab-btn" onclick="switchTab('color')">Colors</button>
+                <button class="tab-btn" onclick="switchTab('logo')">Logo</button>
+                <button class="tab-btn" onclick="switchTab('size')">Size</button>
+            </div>
+
+            <div id="styleTab" class="tab-content active">
+                <label style="font-size: 12px; color: #64748b;">Select Pattern</label>
+                <div class="style-options">
+                    <div class="style-btn selected" onclick="selectStyle('square', this)">Square</div>
+                    <div class="style-btn" onclick="selectStyle('dots', this)">Dots</div>
+                    <div class="style-btn" onclick="selectStyle('rounded', this)">Rounded</div>
+                </div>
+            </div>
+
+            <div id="colorTab" class="tab-content">
+                <div style="display: flex; gap: 15px;">
+                    <div style="flex: 1;">
+                        <label style="font-size: 12px;">Dots Color</label>
+                        <input type="color" id="qrColor" class="input-field" style="height: 40px; padding: 2px;" value="#000000" oninput="updateQR()">
+                    </div>
+                    <div style="flex: 1;">
+                        <label style="font-size: 12px;">Background</label>
+                        <input type="color" id="bgColor" class="input-field" style="height: 40px; padding: 2px;" value="#ffffff" oninput="updateQR()">
+                    </div>
+                </div>
+            </div>
+
+            <div id="logoTab" class="tab-content">
+                <label style="font-size: 12px;">Upload Center Logo</label>
+                <input type="file" id="logoInput" class="input-field" accept="image/*" onchange="handleLogoUpload(this)">
+                <button id="removeLogoBtn" class="action-btn secondary-btn" onclick="removeLogo()">Remove Logo</button>
+            </div>
+
+            <div id="sizeTab" class="tab-content">
+                <label style="font-size: 12px;">Size: <span id="sizeValue">200</span>px</label>
+                <input type="range" id="qrSize" style="width: 100%; accent-color: #334155;" min="200" max="600" value="200" step="20" oninput="updateSize()">
+            </div>
+
+            <div id="qrCodeContainer"></div>
+
+            <button class="action-btn" onclick="downloadQR()">Download QR Code</button>
+        </div>
+
+        <div id="shortener-section" class="tool-section">
+            <h1>URL Shortener</h1>
+            
+            <div class="form-group">
+                <label>Enter Long URL</label>
+                <input type="url" id="longUrlInput" class="input-field" placeholder="https://very-long-website-link.com/..." required>
+            </div>
+
+            <button class="action-btn" id="shortenBtn" onclick="simulateShorten()">Shorten URL</button>
+
+            <div id="shortenerResult" class="result-box">
+                <div class="result-label">Success! Here is your link:</div>
+                <a href="#" id="shortLinkDisplay" class="result-link" target="_blank">https://dict.ph/xyz</a>
+                <br>
+                <button class="copy-btn" onclick="copyLink()">Copy to clipboard</button>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <script>
+        // ================= QR Logic =================
+        let qrCode;
+        let currentStyle = 'square';
+        let uploadedLogoData = null;
+
+        const styleMap = {
+            'square': { dotsOptions: { type: 'square' }, cornersSquareOptions: { type: 'square' } },
+            'dots': { dotsOptions: { type: 'dots' }, cornersSquareOptions: { type: 'extra-rounded' } },
+            'rounded': { dotsOptions: { type: 'rounded' }, cornersSquareOptions: { type: 'extra-rounded' } }
+        };
+
+        window.onload = function() {
+
+            console.log("eGov Boys lang sakalam")
+            qrCode = new QRCodeStyling({
+                width: 200,
+                height: 200,
+                type: "canvas",
+                data: "https://dict.gov.ph",
+                image: "",
+                margin: 20, 
+                dotsOptions: { color: "#000000", type: "square" },
+                backgroundOptions: { color: "#ffffff" },
+                imageOptions: { crossOrigin: "anonymous", margin: 5 }
+            });
+            qrCode.append(document.getElementById("qrCodeContainer"));
+            generateQRCode();
+        };
+
+        // --- Navigation Switcher ---
+        function switchTool(toolName) {
+            // Update Buttons
+            document.querySelectorAll('.switcher-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update Sections
+            document.querySelectorAll('.tool-section').forEach(sec => sec.classList.remove('active'));
+            if(toolName === 'qr') {
+                document.getElementById('qr-section').classList.add('active');
+            } else {
+                document.getElementById('shortener-section').classList.add('active');
+            }
+        }
+
+        // --- QR Functions ---
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+
+        function selectStyle(style, btnElement) {
+            currentStyle = style;
+            document.querySelectorAll('.style-btn').forEach(btn => btn.classList.remove('selected'));
+            btnElement.classList.add('selected');
+            generateQRCode();
+        }
+
+        function handleLogoUpload(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedLogoData = e.target.result;
+                    document.getElementById('removeLogoBtn').style.display = 'inline-block';
+                    generateQRCode();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removeLogo() {
+            uploadedLogoData = null;
+            document.getElementById('logoInput').value = '';
+            document.getElementById('removeLogoBtn').style.display = 'none';
+            generateQRCode();
+        }
+
+        function updateSize() {
+            const size = document.getElementById('qrSize').value;
+            document.getElementById('sizeValue').textContent = size;
+            generateQRCode();
+        }
+
+        function updateQR() { generateQRCode(); }
+
+        function generateQRCode() {
+            const content = document.getElementById('contentInput').value.trim();
+            if (!content) return;
+            const size = parseInt(document.getElementById('qrSize').value);
+            const qrColor = document.getElementById('qrColor').value;
+            const bgColor = document.getElementById('bgColor').value;
+            const selectedStyleOptions = styleMap[currentStyle];
+
+            qrCode.update({
+                width: size,
+                height: size,
+                data: content,
+                image: uploadedLogoData || "",
+                margin: 15,
+                dotsOptions: { color: qrColor, type: selectedStyleOptions.dotsOptions.type },
+                cornersSquareOptions: { color: qrColor, type: selectedStyleOptions.cornersSquareOptions.type },
+                cornersDotOptions: { color: qrColor },
+                backgroundOptions: { color: bgColor },
+                qrOptions: { errorCorrectionLevel: 'H' }
+            });
+        }
+
+        function downloadQR() {
+            const content = document.getElementById('contentInput').value.trim();
+            if (!content) { alert('Please enter a URL first'); return; }
+            qrCode.download({ name: `qr-code-${Date.now()}`, extension: "png" });
+        }
+
+        document.getElementById('contentInput').addEventListener('input', generateQRCode);
+
+        // ================= Shortener Logic (Simulated) =================
+        function simulateShorten() {
+            const longUrl = document.getElementById('longUrlInput').value;
+            const btn = document.getElementById('shortenBtn');
+            const resultBox = document.getElementById('shortenerResult');
+
+            if(!longUrl) {
+                alert("Please enter a URL");
+                return;
+            }
+
+            // Show loading state
+            btn.innerText = "Shortening...";
+            btn.disabled = true;
+            resultBox.style.display = 'none';
+
+            // Simulate API call delay
+            setTimeout(() => {
+                btn.innerText = "Shorten URL";
+                btn.disabled = false;
+                
+                // Show Mock Result
+                const mockId = Math.random().toString(36).substr(2, 6);
+                const shortLink = `https://dict.ph/${mockId}`;
+                
+                document.getElementById('shortLinkDisplay').innerText = shortLink;
+                document.getElementById('shortLinkDisplay').href = longUrl;
+                resultBox.style.display = 'block';
+            }, 1000);
+        }
+
+        function copyLink() {
+            const text = document.getElementById('shortLinkDisplay').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Link copied to clipboard!");
+            });
+        }
+    </script>
+</body>
+</html>
